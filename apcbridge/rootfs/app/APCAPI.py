@@ -155,8 +155,8 @@ class Device:
 
     def ping(self, notify=0):
         try:
-            logging.info("Sending {} to {}\n".format("notify" if notify == 1 else "ping", api.devices[0].lan_ip))
-            r = requests.post('http://' + api.devices[0].lan_ip + '/local_reg.json', json = {"local_reg":{"uri":"/local_lan","notify":notify,"ip":api.ip,"port":api.port}})
+            logging.info("Sending {} to {}\n".format("notify" if notify == 1 else "ping", self.lan_ip))
+            r = requests.post('http://' + self.lan_ip + '/local_reg.json', json = {"local_reg":{"uri":"/local_lan","notify":notify,"ip":api.ip,"port":api.port}})
             logging.info(f"{r.request.body}")
             if r.status_code != 202:
                 logging.info("Request failed with status code {}".format(r.status_code))
